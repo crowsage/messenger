@@ -1,7 +1,6 @@
 import { useState } from "react"
 import { useNavigate, Link } from "react-router-dom"
 import { useAuth } from "../context/AuthContext"
-import { HiSquare2Stack } from "react-icons/hi2"
 
 
 export default function Login() {
@@ -17,22 +16,10 @@ export default function Login() {
     // UseEffects
 
 
-
     // Functions
     async function handleSubmit(e) {
         e.preventDefault()
         setError("")
-
-        // Validation
-        if (username.length < 3) {
-            setError("Username must be atleast 3 Characters")
-            return
-        } else if (password.length < 8) {
-            setError("Password must be atleast 8 Characters")
-            return
-        }
-
-
 
         const loggedIn = await login(username, password)
 
@@ -44,15 +31,20 @@ export default function Login() {
     }
 
     return (
-        <div className="formContainer">
-            <h1>Login</h1>
-            <span className="authError error">{error}</span>
-            <form onSubmit={handleSubmit} className="loginForm authForm">
-                <input type="text" placeholder="Username" value={username} onChange={(e) => setUsername(e.target.value)} />
-                <input type="password" placeholder="Password" value={password} onChange={(e) => setPassword(e.target.value)} />
-                <button type="submit" className="authBtn">Login</button>
-                <span className="authLink">Don't have an account? <Link className="links" to={"/register"}>Register</Link></span>
-            </form>
+        <div className="container">
+
+            <div className="formContainer">
+                <h1>Login</h1>
+                <span className="authError error">{error}</span>
+                <form onSubmit={handleSubmit} className="loginForm authForm">
+                    <label htmlFor="username">Username</label>
+                    <input id="username" autoComplete="username" type="text" placeholder="Username" value={username} onChange={(e) => setUsername(e.target.value)} />
+                    <label htmlFor="password">Password</label>
+                    <input id="password" autoComplete="current-password" type="password" placeholder="Password" value={password} onChange={(e) => setPassword(e.target.value)} />
+                    <button type="submit" className="authBtn">Login</button>
+                    <span className="authLink">Don't have an account? <Link className="links" to={"/register"}>Register</Link></span>
+                </form>
+            </div>
         </div>
     )
 }

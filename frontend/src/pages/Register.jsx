@@ -8,7 +8,6 @@ export default function Register() {
     const [username, setUsername] = useState("")
     const [email, setEmail] = useState("")
     const [password, setPassword] = useState("")
-    const [confirmPassword, setConfirmPassword] = useState("")
 
     const [error, setError] = useState("")
 
@@ -30,9 +29,6 @@ export default function Register() {
             return
         } else if (password.length < 8) {
             setError("Password must be atleast 8 Characters.")
-            return
-        } else if (password !== confirmPassword) {
-            setError("Password and Confirm Password doesn't match.")
             return
         }
 
@@ -68,18 +64,24 @@ export default function Register() {
     }
 
     return (
-        <div className="formContainer">
-            <h1>Register</h1>
-            <span className="authError error">{error}</span>
+        <div className="container">
 
-            <form onSubmit={handleSubmit} className="registerForm authForm">
-                <input type="text" name="username" placeholder="Username" value={username} onChange={(e) => setUsername(e.target.value)} />
-                <input type="email" name="email" placeholder="Email" value={email} onChange={(e) => setEmail(e.target.value)} />
-                <input type="password" name="password" placeholder="Password" value={password} onChange={(e) => setPassword(e.target.value)} />
-                <input type="password" name="confirm-password" placeholder="Confirm Password" value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)} />
-                <button type="submit" className="authBtn">Register</button>
-                <span className="authLink">Already have an account? <Link className="links" to={"/login"}>Login</Link></span>
-            </form>
-        </div >
+            <div className="formContainer">
+                <h1>Signup</h1>
+                <span className="authError error">{error}</span>
+
+                <form onSubmit={handleSubmit} className="registerForm authForm">
+
+                    <label htmlFor="username">Username</label>
+                    <input id="username" type="text" name="username" placeholder="Arthur" value={username} onChange={(e) => setUsername(e.target.value)} />
+                    <label htmlFor="email">Email</label>
+                    <input id="email" type="email" name="email" placeholder="morgan@gmail.com" value={email} onChange={(e) => setEmail(e.target.value)} />
+                    <label htmlFor="password">Password</label>
+                    <input id="password" type="password" name="password" placeholder="jellybeans" value={password} onChange={(e) => setPassword(e.target.value)} />
+                    <button type="submit" >Signup</button>
+                    <span className="authLink">Already have an account? <Link className="links" to={"/login"}>Login</Link></span>
+                </form>
+            </div >
+        </div>
     )
 }

@@ -1,902 +1,244 @@
-/* ===================Globals========================= */
-
-@font-face {
-    font-family: "UIFont";
-    src: url("./assets/fonts/InterVariable.woff2") format("woff2");
-}
-
-@font-face {
-    font-family: "logoFont";
-    src: url("./assets/fonts/InterVariable.woff2") format("woff2");
-}
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=DM+Serif+Display:ital@0;1&family=DM+Serif+Text:ital@0;1&display=swap');
 
 :root {
-    --bg: hsl(0, 0%, 5%);
     --fg: hsl(0, 0%, 95%);
-    /* --accent: rgb(132, 48, 0); */
-
-    --accent: #3F6B37;
-    --sent-bubble: #274722;
+    --muted: hsl(0, 0%, 95%, 0.55);
+    --accent: #56C8D0;
 }
 
 * {
     margin: 0;
     padding: 0;
+
     box-sizing: border-box;
-    font-family: "UIFont";
+    font-family: "DM Sans";
+    font-weight: 400;
 }
 
 body {
-    background-color: var(--bg);
+    min-height: 100svh;
+    background-color: #121212;
+    background: radial-gradient(circle at 50% 0%, #1d3437 0%, #121212 50%);
     color: var(--fg);
 }
 
-::selection {
-    background-color: blue;
-    color: var(--fg);
+.entryAnimation {
+    opacity: 0;
+    animation: loadup 0.7s ease-out forwards;
 }
 
-/* ===================Main Chat========================= */
-.mainChat {
+.delay-1 {
+    animation-delay: 0.1s;
+}
+
+.delay-2 {
+    animation-delay: 0.2s;
+}
+
+.delay-3 {
+    animation-delay: 0.3s;
+}
+
+.delay-4 {
+    animation-delay: 0.4s;
+}
+
+@keyframes loadup {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* Home Page */
+.container {
+
     display: flex;
-    height: 100vh;
-
-    /* gap: 10px; */
-}
-
-/* ===================Sidebar========================= */
-
-.mainSidebar {
-    width: 450px;
-    border-right: 1px solid #373737;
-
-
-    display: flex;
-    flex-direction: column;
-
-    gap: 10px;
-    /* padding: 10px; */
-}
-
-.logo {
-    font-family: "logoFont";
-    font-weight: 600;
-    letter-spacing: -5%;
-    margin: 15px 20px;
-    cursor: pointer;
-    font-size: 40px;
-}
-
-.nameAndStatus {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-}
-
-.userStatus {
-    font-size: 14px;
-    font-weight: 400;
-    color: rgba(255, 255, 255, 0.6);
-}
-
-.userOnline {
-    color: rgb(61, 226, 61);
-}
-
-/* ===================Search Input and Group Name Input========================= */
-.groupNameBox,
-.searchBox {
-    position: relative;
-    display: flex;
-    align-items: center;
-
-    border: 1px solid gray;
-    border-radius: 16px;
-
-    color: gray;
-
-    padding: 8px 16px;
-
-    gap: 10px;
-    margin: 0px 10px;
-}
-
-.groupNameBox:focus-within,
-.searchBox:focus-within {
-    border-color: var(--fg);
-    color: var(--fg);
-}
-
-.groupNameInput,
-.searchInput {
-    background-color: transparent;
-    border: none;
-    font-size: 14px;
-    outline: none;
-    color: var(--fg);
-
-    flex: 1;
-
-
-}
-
-/* ===================ChatList and Search Result========================= */
-
-.searchResultContainer,
-.chatListContainer {
-    display: flex;
-    flex-direction: column;
-}
-
-.chatListContainer {
-    overflow-y: scroll;
-}
-
-.groupModalMain::-webkit-scrollbar,
-.messageInput::-webkit-scrollbar,
-.messageContainer::-webkit-scrollbar,
-.chatListContainer::-webkit-scrollbar {
-    width: 6px;
-}
-
-.groupModalMain::-webkit-scrollbar-thumb,
-.messageInput::-webkit-scrollbar-thumb,
-.messageContainer::-webkit-scrollbar-thumb,
-.chatListContainer::-webkit-scrollbar-thumb {
-    background-color: hsl(0, 0%, 20%);
-    border-radius: 6px;
-}
-
-.resultDivider {
-    /* background-color: gray; */
-    border-color: #373737;
-    width: 90%;
-
-    margin: 10px
-}
-
-.userItem,
-.chatItem {
-    padding: 16px 32px;
-    cursor: pointer;
-    border-radius: 16px;
-    margin: 0px 10px;
-}
-
-.userItem:hover,
-.chatItem:hover {
-    background-color: hsl(0, 0%, 10%);
-}
-
-/* ===================ChatItem========================= */
-.userItem,
-.chatItem {
-    display: flex;
-    align-items: center;
-    gap: 15px;
-}
-
-.pfp {
-    background-color: rgba(255, 255, 255, 0.099);
-    width: 50px;
-    height: 50px;
-    border-radius: 100%;
-
-    display: inline-flex;
     align-items: center;
     justify-content: center;
-}
 
-.nameAndLastMsg {
-    display: flex;
     flex-direction: column;
-    flex: 1;
-}
 
-.lastMsg {
-    color: gray;
-    font-size: 14px;
-
-    max-width: 200px;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    padding: 0px 16px;
 
 }
 
-.dateAndCount {
+
+.introText {
     display: flex;
+    align-items: center;
+    justify-content: center;
     flex-direction: column;
-    align-items: end;
-    font-size: 14px;
 
-    gap: 5px;
+    text-align: center;
+
+    margin-top: 128px;
 }
 
-.lastUpdated {
-    color: gray;
+.introText .heading {
+    font-size: clamp(32px, 3vw, 40px);
+    letter-spacing: -0.02em;
+
+    font-style: italic;
+    font-family: "DM Serif Display";
+
+
+    line-height: 1.1;
+}
+
+.introText .subHeading {
+    color: var(--muted);
+
+    font-size: clamp(14px, 1vw, 16px);
+    line-height: 1.5;
+
+    margin-top: 8px;
+}
+
+.introText .getStartedBtn {
+    background-color: var(--fg);
+    line-height: 44px;
+
     font-weight: 500;
+
+    font-size: clamp(14px, 1vw, 16px);
+
+    border: 1px solid var(--fg);
+
+    border-radius: 6px;
+
+
+    padding: 0px 32px;
+    cursor: pointer;
+    margin-top: 32px;
+
+    /* text-transform: uppercase; */
+
+    transition: all 0.3s ease-out;
 }
 
-.newUpdated {
-    color: var(--accent);
+.introText .getStartedBtn:hover {
+    color: var(--fg);
+    background-color: transparent;
 }
 
-.unReadCount {
-    background: var(--accent);
-    width: 20px;
-    height: 20px;
-
-    padding: 12px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 100%;
-
-}
-
-/* ===================ChatWindow========================= */
-
-.mainChatWindow {
-    flex: 1;
-
+.featurePanel {
+    margin-top: 64px;
     display: flex;
-    flex-direction: column;
+    flex-wrap: wrap;
+
+    max-width: 500px;
+    gap: 8px;
 }
 
-.chatHeader {
-    background-color: hsl(0, 0%, 7%);
-    width: 100%;
-
-    font-size: 24px;
-    display: flex;
-    align-items: center;
-
-    padding: 20px;
-    gap: 10px;
-}
-
-.participantList {
-    font-size: 14px;
+.featureItem {
+    font-size: clamp(14px, 1vw, 16px);
+    background-color: hsl(0, 0%, 100%, 0.03);
     font-weight: 400;
-    color: rgba(255, 255, 255, 0.6);
-}
-
-.messageContainer {
-    flex: 1;
-    overflow-y: scroll;
-
-    display: flex;
-    flex-direction: column;
-
-    align-items: flex-end;
-    gap: 10px;
-
-    padding: 10px 20px;
-}
-
-.loadingtext {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    flex: 1;
-}
-
-.loadingtext p {
-    color: rgba(255, 255, 255, 0.6);
-    position: relative;
-}
-
-.loadingtext p::after {
-    position: absolute;
-    animation: b 3s infinite linear;
-    color: rgba(255, 255, 255, 0.6);
-    content: "";
-    left: 105%;
-}
-
-@keyframes b {
-    0% {
-        content: "";
-    }
-
-    10% {
-        content: ".";
-    }
-
-    40% {
-        content: "..";
-    }
-
-    70% {
-        content: "...";
-    }
-
-    100% {
-        content: "";
-    }
-}
-
-.chatCloseBtn {
-    display: none;
-}
-
-@media (max-width: 768px) {
-    .mainChatWindow {
-        width: 100vw;
-    }
-
-    .mainSidebar {
-        width: 100vw;
-    }
-
-    .chatHeader {
-        font-size: 20px;
-    }
-
-    .lastMsg {
-        max-width: 100px;
-    }
-
-    .chatOpened {
-        display: none;
-    }
-
-    .chatCloseBtn {
-
-        display: flex;
-        background-color: rgba(255, 255, 255, 0.229);
-        position: absolute;
-        right: 10px;
-
-        border-radius: 100%;
-        padding: 5px;
-
-    }
-
-    .chatCloseBtn:active {
-        background-color: #373737;
-    }
-
-    .smallNav {
-        width: 100vw;
-    }
-}
-
-/* ===================Message Form Container========================= */
-
-.messageFormContainer {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-direction: column;
-    padding: 10px;
-}
-
-.messageForm {
-    width: 100%;
-
-    display: flex;
-    justify-content: center;
-    flex-direction: column;
-
-
-    border: 1px solid #373737;
-    border-radius: 8px;
-
-    background-color: hsl(0, 0%, 7%);
-    padding: 20px 20px;
-}
-
-.messageInput {
-    background-color: transparent;
-    overflow: hidden;
-    overflow-y: auto;
-    border: none;
-
-    font-size: 16px;
-    outline: none;
-    color: var(--fg);
-
-    resize: none;
-    max-height: 150px;
-
-    padding: 15px 5px;
-    margin-bottom: 10px;
-}
-
-.messageSendBtn {
-    background-color: var(--accent);
-    color: var(--fg);
-    border: none;
-    cursor: pointer;
-    border: 1px solid var(--accent);
-
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-
-    align-self: center;
-
-    border-radius: 8px;
-
-
-    width: 40px;
-    height: 40px;
-}
-
-.filePicker {
-    color: rgba(255, 255, 255, 0.6);
-    background-color: hsl(0, 0%, 15%);
-
-    width: 40px;
-    height: 40px;
-    border-radius: 8px;
-
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
 
     cursor: pointer;
-}
 
-.filePicker:hover {
-    background-color: hsl(0, 0%, 20%);
-}
+    /* flex: 1; */
+    text-wrap: nowrap;
 
-.messageActions {
-    display: flex;
+    display: inline-flex;
     align-items: center;
+    justify-content: center;
 
-    justify-content: flex-end;
+    line-height: 44px;
+    border-radius: 6px;
     width: 100%;
+    border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
-.messageSendBtn:hover {
-    background-color: transparent;
-    color: var(--accent);
+.featureItem:hover {
+    background-color: rgb(255, 255, 255, 0.07);
 }
 
-/* ===================Message========================= */
-.messageBubble {
-    background-color: hsl(0, 0%, 15%);
-    padding: 15px;
-
-    display: inline-flex;
-
-    justify-content: center;
-    flex-direction: column;
-
-    max-width: 50%;
-
-    border-radius: 16px;
-    font-size: 16px;
-
-    gap: 10px;
-
-    word-break: break-word
-}
-
-.sended {
-    align-self: flex-end;
-    background-color: var(--sent-bubble);
-    border-bottom-right-radius: 0px;
-}
-
-.received {
-    align-self: flex-start;
-    border-bottom-left-radius: 0px;
-
-}
-
-.messageData {
-    color: rgba(255, 255, 255, 0.6);
-    font-size: 14px;
-
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-
-    align-self: flex-end;
-
-    gap: 5px;
-}
-
-.icon {
-    /* margin-top: 2px; */
-    color: rgba(255, 255, 255, 0.6);
-}
-
-.readed {
-    color: rgb(0, 174, 255);
-}
-
-
-/* ===================Login and Register========================= */
-
+/* Login/Signup Page */
 .formContainer {
     display: flex;
-    align-items: center;
-    justify-content: center;
-
     flex-direction: column;
+    align-items: center;
 
-    height: 100vh;
+    min-height: 100svh;
+
+    margin-top: 128px;
 }
 
 .formContainer h1 {
-    font-size: 32px;
+    font-family: "DM Serif Display";
+    font-size: clamp(28px, 2vw, 32px);
 }
 
-.authForm {
+.formContainer form {
     display: flex;
     flex-direction: column;
-    align-items: center;
 
-    gap: 10px;
-
-    margin-top: 30px;
+    margin-top: 32px;
 }
 
-.authForm Input {
-    font-size: 16px;
-    padding: 10px;
+.formContainer form input {
+    background-color: hsl(0, 0%, 100%, 0.05);
+    border: 1px solid hsl(0, 0%, 100%, 0.1);
 
-    background-color: transparent;
-    border: 1px solid gray;
-    border-radius: 8px;
+    border-radius: 6px;
+    line-height: 44px;
+    font-size: 16px;
+    padding: 0px 16px;
+
+    width: min(90vw, 360px);
+
+    color: var(--fg);
 
     outline: none;
-    color: var(--fg);
 }
 
-.authForm input:focus {
-    border-color: var(--fg);
+.formContainer form input:focus {
+    border: 1px solid #56C8D0;
 }
 
-.authLink {
+.formContainer form label {
+    color: var(--muted);
+    margin-top: 8px;
+    line-height: 150%;
+}
+
+.formContainer form button {
+    margin-top: 32px;
+    align-self: center;
+
+    font-weight: 500;
+
+    border: 1px solid var(--fg);
+    border-radius: 6px;
+
     font-size: 16px;
-    color: rgba(255, 255, 255, 0.6);
+    line-height: 44px;
+
+    padding: 0px 32px;
+    cursor: pointer;
+
+    transition: all 0.3s ease-out;
+}
+
+.formContainer form button:hover {
+    color: var(--fg);
+    background-color: transparent;
+}
+
+.formContainer .authLink {
+    align-self: center;
+
+    margin-top: 32px;
 }
 
 .links {
     color: var(--accent);
-}
-
-.authBtn {
-    background-color: var(--accent);
-    color: var(--fg);
-    border: 1px solid var(--accent);
-
-    padding: 8px 16px;
-
-    font-size: 16px;
-
-    border-radius: 8px;
-    cursor: pointer;
-
-    margin-bottom: 10px;
-}
-
-.authBtn:hover {
-    background-color: transparent;
-    color: var(--accent);
-}
-
-.authError {
-    color: coral;
-    margin-top: 10px;
-    font-size: 14px;
-}
-
-.formContainer .logo {
-    position: absolute;
-    top: 10px;
-}
-
-/* ===================Home========================= */
-.mainHome {
-    display: flex;
-    flex-direction: column;
-    min-height: 100vh;
-    width: 100%;
-}
-
-.navbar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 20px 40px;
-    background-color: transparent;
-}
-
-/* Inherits the MyFont from your sidebar logo */
-.navbar .logo {
-    margin: 0;
-    font-size: 32px;
-}
-
-.action button {
-    border: 1px solid var(--accent);
-    background-color: transparent;
-    color: var(--accent);
-    padding: 10px 24px;
-    border-radius: 8px;
-    font-weight: 500;
-    cursor: pointer;
-    font-size: 16px;
-    transition: all 0.3s ease;
-}
-
-.action button:hover {
-    background-color: var(--accent);
-    color: var(--fg);
-    /* Changed to fg for better contrast on green */
-}
-
-/* Hero Section */
-.hero {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-direction: column;
-
-    flex: 1;
-    text-align: center;
-    padding: 20px;
-}
-
-.hero h1 {
-    font-family: "logoFont";
-    /* Using your accent font */
-    font-size: 80px;
-    letter-spacing: -2px;
-    margin-bottom: 10px;
-}
-
-.hero span {
-    font-size: 20px;
-    color: gray;
-    font-weight: 300;
-}
-
-/* About / Info Section */
-.about {
-    display: flex;
-    align-items: flex-start;
-    justify-content: center;
-    gap: 100px;
-    padding: 60px 20px;
-    background-color: hsl(0, 0%, 7%);
-    border-top: 1px solid #373737;
-}
-
-.buildWithContainer,
-.featureContainer {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-}
-
-.buildWithContainer h3,
-.featureContainer h3 {
-    color: var(--accent);
-    font-family: "logoFont";
-    text-transform: uppercase;
-    letter-spacing: 2px;
-    font-size: 14px;
-    margin-bottom: 10px;
-}
-
-.featureContainer span {
-    font-size: 18px;
-    color: var(--fg);
-    opacity: 0.8;
-}
-
-/* Specific Pill Style for Tech Stack */
-.buildWith {
-    background-color: hsl(0, 0%, 12%);
-    padding: 6px 12px;
-    border-radius: 6px;
-    font-size: 14px;
-    border: 1px solid #373737;
-    width: fit-content;
-}
-
-/* Responsive adjustment */
-@media (max-width: 768px) {
-    .hero h1 {
-        font-size: 32px;
-        font-weight: 600;
-    }
-
-    .about {
-        flex-direction: column;
-        gap: 40px;
-        align-items: center;
-        text-align: center;
-        font-size: 14px;
-    }
-
-    .buildWith {
-        margin: 0 auto;
-    }
-
-    .navbar .logo {
-        font-size: 24px;
-    }
-
-    .action button {
-        font-size: 14px;
-        padding: 5px 10px;
-    }
-
-    .hero span {
-        font-size: 16px;
-    }
-
-    .buildWithContainer h3,
-    .featureContainer h3 {
-        font-size: 10px;
-    }
-
-
-}
-
-.hero {
-    min-height: 85vh;
-}
-
-/* ===================New Group Modal========================= */
-.groupModalMainContainer {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    backdrop-filter: blur(2px);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    z-index: 100;
-
-    gap: 10px;
-}
-
-.groupModalMain {
-    position: relative;
-    width: 500px;
-    max-width: 90%;
-    max-height: 90%;
-
-
-    border: 1px solid gray;
-    background-color: hsl(0, 0%, 8%);
-    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
-
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-
-    padding: 50px;
-    border-radius: 24px;
-
-    overflow-y: auto;
-}
-
-.userSelector {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-}
-
-.selectedUserContainer {
-    text-align: left;
-    padding: 16px 0px;
-    color: var(--fg);
-}
-
-.searchResultContainer h4,
-.selectedUserContainer h4 {
-    margin: 10px 0px;
-}
-
-.createGroupBtn {
-    align-self: center;
-    font-size: 14px;
-
-    padding: 16px 32px;
-
-    background-color: var(--accent);
-    color: var(--fg);
-    border: 1px solid var(--accent);
-
-    border-radius: 8px;
-    cursor: pointer;
-
-    margin-top: 10px;
-}
-
-.createGroupBtn:hover {
-    background-color: transparent;
-    color: var(--accent);
-
-}
-
-.groupModalMain::-webkit-scrollbar-track {
-    margin: 20px;
-}
-
-.closeModalBtn {
-    background-color: transparent;
-    color: var(--fg);
-    border: none;
-
-    font-size: 16px;
-    font-family: "UIFont";
-    font-weight: 600;
-
-    position: absolute;
-
-    top: 30px;
-    right: 30px;
-
-    cursor: pointer;
-
-
-
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-
-    border-radius: 4px;
-    width: 30px;
-    height: 30px;
-}
-
-.closeModalBtn:hover {
-    background-color: hsl(0, 0%, 15%);
-}
-
-@media (max-width: 768px) {
-
-
-    .groupModalMain {
-        width: 100vw;
-        height: 100vh;
-    }
-
-}
-
-/* ===================Small Nav========================= */
-.smallNav {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.searchBox {
-    flex: 1;
-}
-
-.groupModalBtn {
-
-
-    width: 50px;
-    height: 50px;
-    border-radius: 100%;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    margin-right: 10px;
-
-    cursor: pointer;
-}
-
-.groupModalBtn:hover {
-    background-color: hsl(0, 0%, 12%);
 }

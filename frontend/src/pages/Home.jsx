@@ -5,42 +5,21 @@ export default function Home() {
     const navigate = useNavigate()
 
     return (
-        <div className="mainHome">
-            <div className="navbar">
-                <span className="logo">Messenger</span>
-                <span className="action">
-                    <button onClick={() => { navigate("/register") }}>
-                        Get Started
-                    </button>
-                </span>
-            </div>
-            <div className="hero">
+        <>
+            <div className="container">
 
-                <h1>Simple. Easy. Fast.</h1>
-                <span>A chat app built by concept</span>
-            </div>
-            <div className="about">
-
-                <div className="featureContainer">
-                    <h3>Features</h3>
-                    <span>Real-time messaging</span>
-                    <span>Group chats</span>
-                    <span> Secure JWT auth</span>
-                    <span>User search</span>
-
+                <div className="introText">
+                    <h1 className="heading entryAnimation delay-1">MESSENGER</h1>
+                    <span className="subHeading entryAnimation delay-2">A simple chat app built using Django and React</span>
+                    <button className="getStartedBtn entryAnimation delay-3" onClick={() => navigate("/register")}>Start Chatting</button>
                 </div>
-                <div className="buildWithContainer">
-                    <h3>Build With</h3>
-                    <span className="buildWith">React</span>
-                    <span className="buildWith">Django</span>
-                    <span className="buildWith">PostgreSQL</span>
-                    <span className="buildWith">Redis</span>
-                    <span className="buildWith">WebSockets</span>
+                <div className="featurePanel entryAnimation delay-4">
+                    <div className="featureItem">Real-time messaging</div>
+                    <div className="featureItem">Group chat</div>
+                    <div className="featureItem">Typing indicator</div>
+                    <div className="featureItem">Online status</div>
                 </div>
             </div>
-
-
-
-        </div>
+        </>
     )
 }

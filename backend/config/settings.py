@@ -130,8 +130,9 @@ STATIC_URL = "/static/"
 
 
 CORS_ALLOWED_ORIGINS = [
-    "http://localhost:5173",
-    config("CORS_ALLOWED_ORIGIN", default=""),
+    origin.strip()
+    for origin in config("CORS_ALLOWED_ORIGIN", default="").split(",")
+    if origin.strip()
 ]
 
 CHANNEL_LAYERS = {

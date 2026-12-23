@@ -5,11 +5,11 @@ import { useNavigate } from "react-router-dom"
 import { BiSearch } from "react-icons/bi"
 import ChatItem from "./ChatItem"
 import UserItem from "./UserItem"
-import { MdGroupAdd } from "react-icons/md";
+import { AiOutlineUsergroupAdd } from "react-icons/ai"
 
 
 
-export default function Sidebar({ chats, fetchChats, setShowNewGroupModal, chatId }) {
+export default function Sidebar({ chats, fetchChats, setShowNewGroupModal, chatId, activeChat }) {
     // States and Variables
     const [searchInput, setSearchInput] = useState("")
     const [searchResult, setSearchResult] = useState([])
@@ -70,30 +70,27 @@ export default function Sidebar({ chats, fetchChats, setShowNewGroupModal, chatI
 
 
     return (
-        <div className="" className={`mainSidebar ${chatId ? "chatOpened" : ""}`}>
-            <h1 className="logo">Messenger</h1>
-            <div className="smallNav">
-
-                <div className="searchBox">
-                    <BiSearch size={20} />
-                    <input type="text" value={searchInput} onChange={(e) => setSearchInput(e.target.value)} className="searchInput" placeholder="Search or start a new chat" />
+        <div className={`mainSidebar ${chatId ? "chatOpened" : ""}`}>
+            <div className="sidebarHeader">
+                <div className="sidebarNav" onClick={() => navigate("/")}>
+                    <h1 className="logo">Messenger</h1>
+                    <span className="groupModalBtn" onClick={() => setShowNewGroupModal(true)} title="Create a new group."><AiOutlineUsergroupAdd size={20} /></span>
                 </div>
-                <span className="groupModalBtn" onClick={() => setShowNewGroupModal(true)} title="Create a new group."><MdGroupAdd size={20} /></span>
+                <input type="text" value={searchInput} onChange={(e) => setSearchInput(e.target.value)} className="searchInput" placeholder="Search for users" />
             </div>
+
             <div className="chatListContainer">
                 {chats && chats.map((chat) => (
-                    <ChatItem key={chat.id} chat={chat} />
+                    <ChatItem key={chat.id} chat={chat} activeChat={activeChat} />
                 ))}
 
+                {searchResult.length > 0 && <div className="sectionDivider">NEW CONTACTS</div>}
                 <div className="searchResultContainer">
-                    {searchResult.length > 0 && <hr className="resultDivider" />}
                     {searchResult.length > 0 && searchResult.map((result) => (
                         <UserItem key={result.id} result={result} resultClickHandler={resultClickHandler} />
                     ))}
                 </div>
             </div>
-
-
 
         </div>
     )

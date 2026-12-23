@@ -23,8 +23,10 @@ User = get_user_model()
 def get_chats(request):
 
     # Getting chats from DB
-    users_chats = Conversation.objects.filter(participants__user=request.user).order_by(
-        "-updated_at"
+    users_chats = (
+        Conversation.objects.filter(participants__user=request.user)
+        .distinct()
+        .order_by("-updated_at")
     )
 
     # Serializing

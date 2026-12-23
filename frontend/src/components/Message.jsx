@@ -1,5 +1,6 @@
 import { useAuth } from "../context/AuthContext"
-import { IoCheckmarkDone } from "react-icons/io5";
+import { LuCheckCheck } from "react-icons/lu";
+
 
 export default function Message({ content, created_at, sender, read_by }) {
 
@@ -21,7 +22,7 @@ export default function Message({ content, created_at, sender, read_by }) {
             <span className="messageContent">{content}</span>
             <span className="messageData">
                 <span>{formattedDate}</span>
-                {isOwn && <IoCheckmarkDone className={`icon ${isRead ? "readed" : ""}`} size={18} />}
+                {isOwn && <LuCheckCheck className={`icon ${isRead ? "readed" : ""}`} />}
             </span>
         </span>
     )

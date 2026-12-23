@@ -1,16 +1,20 @@
 import { useNavigate } from "react-router-dom"
 import { useAuth } from "../context/AuthContext"
+import { useEffect } from "react"
 
-export default function ChatItem({ chat }) {
+export default function ChatItem({ chat, activeChat }) {
 
 
     // Hooks
     const { user } = useAuth()
     const navigate = useNavigate()
+    const chatName = chat.conversation_type === "direct"
+        ? chat.participants.every(p => p.user === user.id)
+            ? "Me"
+            : chat.participants.find(p => p.user !== user.id)?.username
+        : chat.name
 
-    // Variables
-    const chatName = chat.conversation_type === "direct" ? chat.participants.find((p) => p.user !== user.id)?.username : chat.name
-    const pfp = chatName[0].toUpperCase()
+    const pfp = chatName[0]?.toUpperCase()
 
     let formattedDate = ""
     if (chat.last_message) {
@@ -24,17 +28,20 @@ export default function ChatItem({ chat }) {
     }
 
     return (
-        <div className="chatItem" onClick={() => { navigate(`/chat/${chat.id}`) }}>
+        <div className={activeChat && chat.id == activeChat?.id ? `chatItem activeChat` : "chatItem"} onClick={() => { navigate(`/chat/${chat.id}`) }}>
             <div className="pfp">
                 {pfp}
             </div>
-            <div className="nameAndLastMsg">
-                <span className="chatName">{chatName}</span>
-                <span className="lastMsg">{chat.last_message?.content || ""}</span>
-            </div>
-            <div className="dateAndCount">
-                <span className={`lastUpdated ${chat.unread_count > 0 ? "newUpdated" : ""}`}>{formattedDate || "New"}</span>
-                {chat.unread_count > 0 && <span className="unReadCount">{chat.unread_count}</span>}
+            <div className="chatItemInfo">
+
+                <div className="nameAndLastMsg">
+                    <span className="chatName">{chatName}</span>
+                    <span className="lastMsg">{chat.last_message?.content || ""}</span>
+                </div>
+                <div className="dateAndCount">
+                    <span className={`lastUpdated ${chat.unread_count > 0 ? "newUpdated" : ""}`}>{formattedDate || "New"}</span>
+                    {chat.unread_count > 0 && <span className="unReadCount">{chat.unread_count}</span>}
+                </div>
             </div>
         </div>
     )

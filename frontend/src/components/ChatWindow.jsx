@@ -28,7 +28,9 @@ export default function ChatWindow({ chatId, activeChat, fetchChats }) {
 
     const chatName =
         activeChat?.conversation_type === "direct"
-            ? activeChat.participants.find((p) => p.user !== user.id)?.username
+            ? activeChat.participants.every(p => p.user === user.id)
+                ? "Me"
+                : activeChat.participants.find(p => p.user !== user.id)?.username
             : activeChat?.name;
 
     const pfp = chatName ? chatName[0].toUpperCase() : "?";
@@ -125,20 +127,22 @@ export default function ChatWindow({ chatId, activeChat, fetchChats }) {
     }
 
 
-    if (!activeChat) return <div class="loadingtext">
+    if (!activeChat) return <div className="loadingtext">
         <p>Loading</p>
     </div>
 
     return (
-        <div className="mainChatWindow">
+        <div className={activeChat ? "mainChatWindow chatIsActive" : "mainChatWindow"}>
             <h4 className="chatHeader">
                 <span className="pfp">{pfp}</span>
                 <span className="nameAndStatus">
-                    <span>{chatName}</span>
+                    <span className="chatName">{chatName}</span>
 
                     {activeChat.conversation_type === "direct" ?
 
-                        <span className={`userStatus ${is_online && "userOnline"}`}>{typing ? "typing..." : is_online ? "Online" : "Offline"}</span>
+                        <span className={`userStatus ${is_online ? "userOnline" : ""}`}>
+                            {typing ? "typing..." : is_online ? "Online" : "Offline"}
+                        </span>
 
                         : <span className="participantList">
                             {activeChat.participants.map((p, i) => (
@@ -151,8 +155,8 @@ export default function ChatWindow({ chatId, activeChat, fetchChats }) {
                     }
 
                 </span>
-                <span className="chatCloseBtn" onClick={() => { navigate(-1) }}>
-                    <IoMdClose />
+                <span className="chatCloseBtn" onClick={() => { navigate("/chat") }}>
+                    <IoMdClose className="icon" />
                 </span>
             </h4>
 

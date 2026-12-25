@@ -4,7 +4,8 @@
     --bg: #121212;
     --fg: hsl(0, 0%, 95%);
     --muted: hsl(0, 0%, 95%, 0.55);
-    --accent: #1D3437;
+    --accent: #0e4951;
+    --accent-link: #6AD3DF;
 
     --border: hsl(0, 0%, 100%, 0.1);
 }
@@ -57,7 +58,6 @@ body {
         transform: translateY(0);
     }
 }
-
 
 /* Home Page */
 .container {
@@ -243,14 +243,16 @@ body {
 }
 
 .links {
-    color: var(--accent);
+    color: var(--accent-link);
 }
 
 /* CHAT PAGE */
 .mainChat {
     background-color: var(--bg);
     display: flex;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
+    overflow: hidden;
+    height: 100dvh;
 }
 
 .mainSidebar {
@@ -261,7 +263,9 @@ body {
     flex: 0.3;
     min-width: 450px;
 
-    min-height: 100svh;
+    min-height: 0;
+    height: 100%;
+    overflow-y: auto;
 
     border-right: 1px solid var(--border);
 
@@ -345,7 +349,7 @@ body {
 .userItem,
 .chatItem {
     display: flex;
-
+    min-width: 0;
     padding: 16px 16px;
     border-radius: 6px;
 
@@ -394,13 +398,15 @@ body {
     display: flex;
     justify-content: space-between;
     align-items: center;
-
+    min-width: 0;
     flex: 1;
 }
 
 .chatItem .nameAndLastMsg {
     display: flex;
     flex-direction: column;
+    min-width: 0;
+    max-width: 70%;
 }
 
 .pfp {
@@ -413,6 +419,8 @@ body {
     text-align: center;
 
     font-weight: 700;
+    flex-shrink: 0;
+
 }
 
 .userItem .userName,
@@ -425,25 +433,40 @@ body {
 .chatItem .nameAndLastMsg .lastMsg {
     color: var(--muted);
     font-size: clamp(12px, 1vw, 14px);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 .chatItemInfo .lastUpdated {
     color: var(--muted);
     font-size: clamp(12px, 1vw, 14px);
+    flex-shrink: 0;
 }
 
 .mainChatWindow {
     flex: 0.7;
+    height: 100%;
+    min-height: 0;
+    overflow: hidden;
 
     background-color: var(--bg);
 
     display: flex;
     flex-direction: column;
+    position: relative;
 }
 
 .chatHeader {
     display: flex;
     align-items: center;
+    position: absolute;
+
+    background-color: var(--bg);
+    top: 0;
+    right: 0;
+
+    width: 100%;
 
     padding: 32px 32px;
 
@@ -492,6 +515,7 @@ body {
 
 
     padding: 32px 32px;
+
 }
 
 .messageForm {
@@ -540,7 +564,11 @@ body {
 .messageContainer {
     flex: 1;
     padding: 16px 32px;
-    overflow: scroll;
+    margin-top: 96px;
+
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
 }
 
 .messageBubble {

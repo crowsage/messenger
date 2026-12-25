@@ -2,9 +2,12 @@ import { useEffect, useState, useRef } from "react"
 import { useApiClient } from "../hooks/useApiClient"
 import Message from "../components/Message"
 import { useAuth } from "../context/AuthContext"
-import { FaArrowUp } from "react-icons/fa6";
+import { MdOutlineSubdirectoryArrowRight } from "react-icons/md";
+
+
+
+
 import { WEBSOCKET_API_URL } from "../config";
-import { LuPaperclip } from "react-icons/lu";
 import { IoMdClose } from "react-icons/io";
 
 import { useNavigate } from "react-router-dom";
@@ -193,7 +196,7 @@ export default function ChatWindow({ chatId, activeChat, fetchChats }) {
                         ref={textAreaRef}
                     />
                     <div className="messageActions">
-                        <button type="submit" className="messageSendBtn"><FaArrowUp size={16} /></button>
+                        <button type="submit" className="messageSendBtn"><MdOutlineSubdirectoryArrowRight className="icon" /></button>
                     </div>
                 </form>
             </div>

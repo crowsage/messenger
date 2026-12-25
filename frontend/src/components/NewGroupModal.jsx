@@ -31,10 +31,14 @@ export default function NewGroupModal({ setShowNewGroupModal }) {
     }, [userSelectSearch])
 
 
-    function resultClickHandler(clickedUser) {
-        setUsers(prev => prev.find(u => u.id === clickedUser.id)
-            ? prev.filter(u => u.id !== clickedUser.id)
-            : [...prev, clickedUser])
+    function resultClickHandler(userId) {
+        setUsers(prev => {
+            if (prev.find(u => u.id === userId)) {
+                return prev.filter(u => u.id !== userId)
+            }
+            const clickedUser = userSelectSearchResults.find(u => u.id === userId)
+            return clickedUser ? [...prev, clickedUser] : prev
+        })
     }
 
 
@@ -73,34 +77,37 @@ export default function NewGroupModal({ setShowNewGroupModal }) {
         <div className="groupModalMainContainer">
             <div className="groupModalMain">
                 <h4>Create New Group</h4>
-                <button className="closeModalBtn" onClick={() => { setShowNewGroupModal(false) }}><RxCross1 /></button>
 
-
-                <div className="groupNameBox">
-                    <BiRename size={20} />
+                <div className="groupForm">
                     <input type="text" placeholder="Group Name" value={groupName} onChange={(e) => setGroupName(e.target.value)} className="groupNameInput" />
+                    <input type="text" value={userSelectSearch} onChange={(e) => setUserSelectSearch(e.target.value)} className="searchInput" placeholder="Search User" />
                 </div>
-                <div className="userSelector">
-                    <div className="searchBox">
-                        <BiSearch size={20} />
-                        <input type="text" value={userSelectSearch} onChange={(e) => setUserSelectSearch(e.target.value)} className="searchInput" placeholder="Search User" />
-                    </div>
+
+                <div className="groupUsers">
+
+
                     <div className="selectedUserContainer">
                         {users.length > 0 && <h4>Selected User</h4>}
                         {users && users.map((user) => (
                             <UserItem key={user.id} result={user} resultClickHandler={resultClickHandler} />
                         ))}
                     </div>
+                    {users.length > 0 && userSelectSearchResults.length > 0 && <hr className="resultDivider" />}
                     <div className="searchResultContainer">
 
-                        {userSelectSearchResults.length > 0 && <hr className="resultDivider" />}
-                        <h4>Search Result</h4>
+
+                        {userSelectSearchResults.length > 0 && <h4>Search Result</h4>}
                         {userSelectSearchResults.length > 0 && userSelectSearchResults.map((result) => (
                             <UserItem key={result.id} result={result} resultClickHandler={resultClickHandler} />
                         ))}
                     </div>
                 </div>
-                <button className="createGroupBtn" onClick={(e) => { createGroupHandler(groupName, users) }}>Create</button>
+
+                <div className="groupActions">
+
+                    <button className="closeGroupModalBtn" onClick={(e) => { setShowNewGroupModal(false) }}>Cancel</button>
+                    <button className="createGroupBtn" onClick={(e) => { createGroupHandler(groupName, users) }}>Create</button>
+                </div>
             </div>
         </div>
     )

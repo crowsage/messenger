@@ -72,9 +72,9 @@ export default function Sidebar({ chats, fetchChats, setShowNewGroupModal, chatI
     return (
         <div className={`mainSidebar ${chatId ? "chatOpened" : ""}`}>
             <div className="sidebarHeader">
-                <div className="sidebarNav" onClick={() => navigate("/")}>
-                    <h1 className="logo">Messenger</h1>
-                    <span className="groupModalBtn" onClick={() => setShowNewGroupModal(true)} title="Create a new group."><AiOutlineUsergroupAdd size={20} /></span>
+                <div className="sidebarNav">
+                    <h1 className="logo" onClick={() => navigate("/")}>Messenger</h1>
+                    <span className="groupModalBtn" onClick={(e) => { e.stopPropagation(); setShowNewGroupModal(true) }} title="Create a new group."><AiOutlineUsergroupAdd size={20} /></span>
                 </div>
                 <input type="text" value={searchInput} onChange={(e) => setSearchInput(e.target.value)} className="searchInput" placeholder="Search for users" />
             </div>

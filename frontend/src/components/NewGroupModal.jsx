@@ -43,12 +43,12 @@ export default function NewGroupModal({ setShowNewGroupModal }) {
 
 
     async function createGroupHandler(name, users) {
-
+        setError("")
         if (!name) {
             setError("Name is required!")
             return
         } else if (users.length < 2) {
-            setError("Not Enough Users Selected")
+            setError("Please select at least 2 users.")
             return
         }
 
@@ -77,15 +77,14 @@ export default function NewGroupModal({ setShowNewGroupModal }) {
         <div className="groupModalMainContainer">
             <div className="groupModalMain">
                 <h4>Create New Group</h4>
-
+                {error && <span className="error">{error}</span>}
                 <div className="groupForm">
                     <input type="text" placeholder="Group Name" value={groupName} onChange={(e) => setGroupName(e.target.value)} className="groupNameInput" />
                     <input type="text" value={userSelectSearch} onChange={(e) => setUserSelectSearch(e.target.value)} className="searchInput" placeholder="Search User" />
                 </div>
-
+                { }
                 <div className="groupUsers">
-
-
+                    {users.length < 1 && userSelectSearchResults < 1 && <span className="emptyGroupModalMsg">Search for users to add them to the group :)</span>}
                     <div className="selectedUserContainer">
                         {users.length > 0 && <h4>Selected User</h4>}
                         {users && users.map((user) => (
@@ -102,7 +101,6 @@ export default function NewGroupModal({ setShowNewGroupModal }) {
                         ))}
                     </div>
                 </div>
-
                 <div className="groupActions">
 
                     <button className="closeGroupModalBtn" onClick={(e) => { setShowNewGroupModal(false) }}>Cancel</button>

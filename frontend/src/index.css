@@ -7,6 +7,9 @@
     --accent: #0e4951;
     --accent-link: #6AD3DF;
 
+    --error: #b93434;
+    --error-bg: hsla(0, 56%, 46%, 0.05);
+
     --border: hsl(0, 0%, 100%, 0.1);
 }
 
@@ -186,6 +189,35 @@ body {
 
     margin-top: 32px;
 }
+
+.authError {
+    color: var(--error);
+    background-color: var(--error-bg);
+    border: 1px solid var(--error);
+
+    border-radius: 6px;
+
+    line-height: 44px;
+
+    padding: 0px 16px;
+
+    font-size: clamp(14px, 1vw, 16px);
+
+    margin-top: 32px;
+
+    animation: get-bigger 0.2s;
+}
+
+@keyframes get-bigger {
+    from {
+        line-height: 0px;
+    }
+
+    to {
+        line-height: 44px;
+    }
+}
+
 
 .formContainer form input {
     background-color: hsl(0, 0%, 100%, 0.05);

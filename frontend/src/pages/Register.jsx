@@ -68,7 +68,7 @@ export default function Register() {
 
             <div className="formContainer">
                 <h1>Signup</h1>
-                <span className="authError error">{error}</span>
+                {error && <span className="authError error">{error}</span>}
 
                 <form onSubmit={handleSubmit} className="registerForm authForm">
 

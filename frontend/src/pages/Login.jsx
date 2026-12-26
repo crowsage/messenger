@@ -35,7 +35,7 @@ export default function Login() {
 
             <div className="formContainer">
                 <h1>Login</h1>
-                <span className="authError error">{error}</span>
+                {error && <span className="authError error">{error}</span>}
                 <form onSubmit={handleSubmit} className="loginForm authForm">
                     <label htmlFor="username">Username</label>
                     <input id="username" autoComplete="username" type="text" placeholder="Username" value={username} onChange={(e) => setUsername(e.target.value)} />

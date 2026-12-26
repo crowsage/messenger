@@ -205,16 +205,16 @@ body {
 
     margin-top: 32px;
 
-    animation: get-bigger 0.2s;
+    animation: fade-in 0.2s;
 }
 
-@keyframes get-bigger {
+@keyframes fade-in {
     from {
-        line-height: 0px;
+        opacity: 0;
     }
 
     to {
-        line-height: 44px;
+        opacity: 1;
     }
 }
 

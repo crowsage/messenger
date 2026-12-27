@@ -11,7 +11,7 @@ export default function Login() {
 
     // Others
     const navigate = useNavigate()
-    const { login, token } = useAuth()
+    const { login } = useAuth()
 
     // UseEffects
 

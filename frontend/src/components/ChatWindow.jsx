@@ -26,7 +26,7 @@ export default function ChatWindow({ chatId, activeChat, fetchChats }) {
 
     // Others
     const apiClient = useApiClient()
-    const { user, token, refreshAccessToken } = useAuth()
+    const { user, refreshAccessToken } = useAuth()
     const navigate = useNavigate()
 
     const chatName =
@@ -47,7 +47,6 @@ export default function ChatWindow({ chatId, activeChat, fetchChats }) {
             const data = await apiClient(`api/chat/${id}/`, { "method": "GET" })
             if (data) {
                 setMessages(data)
-                console.log(data)
                 await markAllAsRead(chatId)
                 fetchChats()
             }

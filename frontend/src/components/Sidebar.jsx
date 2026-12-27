@@ -33,7 +33,6 @@ export default function Sidebar({ chats, fetchChats, setShowNewGroupModal, chatI
         async function searchUsers(query) {
 
             const data = await apiClient(`api/users/search/?q=${query}`, { method: "GET" })
-            console.log(data)
             setSearchResult(data)
         }
         const myTimeout = setTimeout(() => {

@@ -13,6 +13,7 @@ export default function Sidebar({ chats, fetchChats, setShowNewGroupModal, chatI
     // States and Variables
     const [searchInput, setSearchInput] = useState("")
     const [searchResult, setSearchResult] = useState([])
+    const [filteredChats, setFilteredChat] = useState([])
 
     // Others
     const { user } = useAuth()
@@ -30,17 +31,43 @@ export default function Sidebar({ chats, fetchChats, setShowNewGroupModal, chatI
 
     // - Searching
     useEffect(() => {
-        async function searchUsers(query) {
-
-            const data = await apiClient(`api/users/search/?q=${query}`, { method: "GET" })
-            setSearchResult(data)
+        const query = searchInput.trim()
+        if (!query) {
+            setSearchResult([])
+            return
         }
-        const myTimeout = setTimeout(() => {
-            searchUsers(searchInput)
-        }, 300)
-        return () => clearTimeout(myTimeout)
 
+        const myTimeout = setTimeout(async () => {
+            const data = await apiClient(`api/users/search/?q=${encodeURIComponent(query)}`, { method: "GET" })
+            setSearchResult(Array.isArray(data) ? data : [])
+        }, 300)
+
+        return () => clearTimeout(myTimeout)
     }, [searchInput])
+
+
+    // - Set Filtered Chats
+    useEffect(() => {
+        const query = searchInput.trim().toLowerCase()
+
+        if (!query) {
+            setFilteredChat(chats || [])
+            return
+        }
+
+        setFilteredChat(
+            (chats || []).filter((chat) => {
+                const otherUserName = chat?.participants
+                    ?.filter((p) => p.id !== user?.id)
+                    .map((p) => p.username || p.name || "")
+                    .join(" ")
+
+                return [chat?.name, otherUserName]
+                    .filter(Boolean)
+                    .some((val) => val.toLowerCase().includes(query))
+            })
+        )
+    }, [searchInput, chats, user?.id])
 
 
     // Functions
@@ -79,7 +106,7 @@ export default function Sidebar({ chats, fetchChats, setShowNewGroupModal, chatI
             </div>
 
             <div className="chatListContainer">
-                {chats && chats.map((chat) => (
+                {filteredChats && filteredChats.map((chat) => (
                     <ChatItem key={chat.id} chat={chat} activeChat={activeChat} />
                 ))}
 

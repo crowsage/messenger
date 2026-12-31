@@ -45,3 +45,31 @@ def me(request):
     user = request.user
     serializer = UserSerializer(user)
     return Response(serializer.data)
+
+
+# TEMPORARY ENDPOINT FOR BENCHMARK
+
+import time
+from django.contrib.auth.hashers import make_password, check_password
+from rest_framework.decorators import api_view
+from rest_framework.response import Response
+
+
+@api_view(["GET"])
+def benchmark(request):
+    password = "test-password-123"
+
+    start = time.perf_counter()
+    hashed = make_password(password)
+    hash_time = time.perf_counter() - start
+
+    start = time.perf_counter()
+    check_password(password, hashed)
+    check_time = time.perf_counter() - start
+
+    return Response(
+        {
+            "hash_seconds": round(hash_time, 3),
+            "check_seconds": round(check_time, 3),
+        }
+    )

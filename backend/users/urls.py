@@ -5,5 +5,4 @@ urlpatterns = [
     path("register/", view=views.register, name="register"),
     path("search/", view=views.search_users, name="search-user"),
     path("me/", view=views.me, name="me"),
-    path("benchmark/", view=views.benchmark, name="benchmark"),
 ]
